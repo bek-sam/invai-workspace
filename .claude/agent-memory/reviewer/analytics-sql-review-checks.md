@@ -1,0 +1,10 @@
+---
+name: analytics-sql-review-checks
+description: Reviewing per-shop analytics SQL runners (scripts/analytics, T-54-2) - nested worktree layout for docs-reading tests, window-edge mutant set, error-text mutant survivor
+metadata:
+  type: feedback
+---
+2026-10-14 T-54-2: hygiene tests read `../invai-docs`, so build the worktree as `/tmp/<wt>/invai-backend` (git worktree) + symlink `/tmp/<wt>/invai-docs` to the real docs; mutate the .sql files with perl -0pi and restore from .orig copies. Useful extra mutants beyond the card: UTC window and inclusive `to` on every query (not just late rate), DISTINCT dropped on the denominator, NOT EXISTS flipped, voided filter dropped. The fixed "database error (code X)" message was not pinned by the test (an `err.message` mutant survived): probe run.ts with a fake password marker on closed port / wrong db / wrong user instead. Aggregate-without-GROUP-BY "one totals row" mutants with GROUP BY on a LEFT JOIN column are equivalent.
+**How to apply:** any review of SQL-file runners or metric queries; see [[worktree-env-by-name]].
+2026-10-14 T-55-2: worktree global-setup needs real local MinIO (S3_ENDPOINT localhost:9000, invai/invai-secret; it creates `invai-test`), a dead S3 port fails the whole run. Useful extra mutants: item-join fan-out in the per-order CTE, `least(to, now)` to `coalesce(to, ...)` (keeps the `:now` placeholder so hygiene stays green), dead-DB exit code. An `::int` cents mutant goes red through a beforeAll overflow, not through an assertion.
+2026-10-14 T-57-1 (SQL allow-list guard): a perl -0pi mutant loop with cmp-against-.orig "NOT APPLIED" detection ran 12 mutants in ~2 min; base AC4 proof = git show base queries.ts/run.ts into the worktree plus a probe test asserting seen === other shop id. Useful own mutants: guard fed the raw text instead of the comment-stripped body, qualified refusal only for non-allow-listed names, CLI guard branch removed. Many 200 KB timing shapes refuse at offset 0, so they say little about linearity. Review files: run wc -l before the first commit (45 lines needed a second trim commit).

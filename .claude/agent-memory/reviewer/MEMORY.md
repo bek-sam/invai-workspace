@@ -1,0 +1,71 @@
+- [AI provider review checks](review-checks-ai-provider.md) — read SDK .d.ts for strict-schema/effort/cache rules; re-run full suite only on a stable tree; guard-bash limits chained commands
+- [guard-bash adversarial checklist](guard-bash-adversarial-checklist.md) — heredoc/here-string gap, S-47 bypass, redirect probes, T-30-4 same-command write-then-run after body strip
+- [guard-hook review checks](guard-hook-review-checks.md) — probe-driver technique: fragments vs the live guard, settings.json beside archived hooks, zsh gotchas
+- [CI workflow review checks](ci-workflow-review-checks.md) — gh proof before checkout-key removal, E2E vs last gate, actionlint pin, INFRA_DIR mutants (T-34-1)
+- [Imaging review checks](imaging-review-checks.md) — x-imaging-secret, PYTHONPATH=. + test env for probes, halo probe, inch-ratio sanity, T-27-2 lock drift probe, T-46-4 INFO logs dropped under uvicorn
+- [Migration + shared-repo review checks](migration-and-shared-repo-review-checks.md) — regenerate-and-diff proves no hand-edit; scan hits from other cards in a shared repo
+- [Credit-job review checks](review-checks-credits-jobs.md) — worktree mutation proof for charge guards; backstop index masks the guard; scan base per card
+- [Contract review checks](contract-review-checks.md) — procedure walk, consumer typecheck via symlink, version-pin convention, oRPC defined-error data
+- [Test-only commit review checks](test-only-commit-review-checks.md) — QA/security test commits in scope; mocks on deps OK; re-run pnpm typecheck on r2 test-only diffs
+- [Web polling review checks](web-polling-review-checks.md) — side-effect POST polled as query, re-presigned URLs per poll, count-keyed triggers, no scratch files
+- [Outbound adapter dedupe checks](outbound-adapter-dedupe-checks.md) — trace the real producer of a matched field (alt/filename) before trusting fixture-only tests; git-archive copy + direct bins
+- [Auth review checks](auth-review-checks.md) — seed companies are demo:true; BA change vs reset hook paths; void hooks without .catch; grace-restart loopholes; archive+heredoc probe recipe
+- [Review shell gotchas](review-shell-gotchas.md) — docker exec -i hangs, zsh echo ====, guard-paths/guard-bash traps, never `pnpm <script>` in a symlinked worktree (T-56-1)
+- [Skip-rule mutation checks](skip-rule-mutation-checks.md) — mutate skip guard to always-skip; check event kind each guard test parses to (T-29-4)
+- [Data-deletion review checks](data-deletion-review-checks.md) — mutation loop on purge/orphan-sweep jobs, shared/design/foreign key probe, objectKey-prefix vs sweep-kinds grep (T-29-1, T-30-1)
+- [Untrusted render review checks](untrusted-render-review-checks.md) — layered markdown guards hide parser regressions; node probes for safe-path; Write tool for review files
+- [Shared docs repo commit rules](shared-docs-repo-commit-rules.md) — never --amend in invai-docs (tech lead commits concurrently); wc -l before the first commit
+- [Key-prefix guard review checks](key-prefix-guard-review-checks.md) — mutate the out-key parse apart from isCompanyKey; only `<shop>/../x` style keys discriminate (T-31-1)
+- [Container image review checks](container-image-review-checks.md) — zsh traps, image inspect/history/find, full.sh proof; T-31-4 rerun scan after report commit, native-addon probe
+- [Release CLI review checks](release-cli-review-checks.md) — throwaway pg on 5442, RDS-shape owner via POSTGRES_USER=postgres, docker logs redirect order, zsh word-split trap, internal chunk export probe
+- [Web test collection checks](web-test-collection-checks.md) — invai-web vitest include is *.test.ts only; new .test.tsx silently skipped, compare counts vs parent (T-31-2)
+- [Dependency bump review checks](dependency-bump-review-checks.md) — git-archive sibling installs around others' WIP lockfiles, corepack hash probe, check-ci drift, generator mutation
+- [Shell tool + gate probe checks](shell-tool-gate-probe-checks.md) — run lib.sh fn alone via fake INFRA_DIR wrapper, env-override mutants, /bin/bash 3.2, actionlint pin in scan/tools.env
+- [Key-provider review checks](key-provider-review-checks.md) — worktree + direct bins beside others WIP, AAD both-sides mutation, probe scripts need node_modules + process.exit, no macOS timeout, flush the test Valkey DB
+- [Property + axe review checks](property-and-axe-review-checks.md) — generator outcome probe, worktree mutants (.orig restore), node probe of baseline logic, direct tsc/biome in worktrees
+- [OTel tracing review checks](otel-tracing-review-checks.md) — dist off-probe via lsof, live AC 2 stack without dev:all, layered-scrub and import-time mutation survivors, Jaeger stop vs down
+- [Floor keyboard focus review checks](floor-keyboard-focus-review-checks.md) — wedge isEditable scope, scan-path mutation (UL editable), Radix dialog auto-focus shift (T-33-4)
+- [Scan ignore regex probe](scan-ignore-regex-probe.md) — base vs generated gitleaks config; rescan docs after report commit; same-path cases for anchors (T-33-2, T-38-4)
+- [Log scrub / key-ring review checks](log-scrub-review-checks.md) — archive+mutation batch script, .mts probe with symlinked node_modules, residual module jobs.error writers (T-33-3)
+- [Out-of-include typecheck + evals](out-of-include-typecheck-and-evals.md) — evals/ and floor e2e/ skip tsc; ad hoc tsconfig, evals on invai_test, CSP cmp on :5195 (T-36)
+- [Floor batch thumbnail checks](floor-batch-thumbnail-review-checks.md) — key->URL mutant loop incl. index rotation, floor build needs VITE_API_URL, queue station input (T-38-3)
+- [Stored-error i18n review checks](stored-error-i18n-review-checks.md) — trace all storedError callers for skipped web sites; byte-compare templates; anchor mutants (T-39-5)
+- [RLS catalog test review checks](rls-catalog-test-review-checks.md) — owner-by-membership gap (T-39-4, recurs T-40-5 bootstrap), local invai superuser, scratch DB + probe recipe
+- [Env gate review checks](env-gate-review-checks.md) — fake .env in worktree for red proof (S3_* too), late-read/raw-key mutants, booleans-only probe (T-40-1)
+- [Prompt version freeze checks](prompt-version-freeze-checks.md) — parent digest probe, parent-vs-head sweep, selector mutants (T-40-3)
+- [Paid trial review checks](paid-trial-review-checks.md) — read-only ledger SQL, refusal timing vs last call, per-shop cap counts retries, offline guard sweep (T-40-3 p2)
+- [jobId dedupe blocks retry](jobid-dedupe-blocks-retry.md) — failed BullMQ job keeps its jobId 7 d; pass-retry designs need removeOnFail or a final-attempt write (T-41-2)
+- [limit(1) without orderBy flake](limit1-without-order-flake.md) — count flakes: arbitrary row pick in shared invai_test; force-the-pick probe, base runs (T-41-2 r2)
+- [Layered guard side-effect checks](layered-guard-side-effect-checks.md) — snapshot+one spy misses outside-call guards; mutate each layer, probe call counts (T-42-1)
+- [Storage purge review checks](storage-purge-review-checks.md) — GATE_SRC_DIR/PURGE_SRC mutant copies + backend symlink, rm-var guard, age bracket (T-42-2)
+- [Stored string vs output schema](stored-string-vs-output-schema-checks.md) — uncapped user name into a .max(200) jsonb field breaks list 500s; oversize probe (T-42-5)
+- [Busy budget + follow-up job checks](busy-budget-and-followup-job-checks.md) — per-call budget x placements, "down" throw exhausts 5 attempts, locked re-check survivor (T-43-3)
+- [Bucket before/after proof](bucket-before-after-proof.md) — concurrent gate reseed changes invai-local; diff listings, map prefixes to invai_gate companies (T-43-6)
+- [Test harness env redirect checks](test-harness-env-redirect-checks.md) — setup-env inject line survives (env inherited), stub 0-request proof, worktree parity skips, global-setup wiring + cross-scheme port survivors (T-44-1/5, T-45-3)
+- [Sub-ms cursor review checks](sub-ms-cursor-review-checks.md) — real service calls land >1 ms apart so ms-revert mutants survive; explicit created_at insert probe (T-45-1)
+- [Gate resource sweep checks](gate-resource-sweep-checks.md) — leftover sweep by start stamp drops a live concurrent gate DB; if-body delete mutant = syntax error (T-46-1)
+- [Web route payload mutant](web-route-payload-mutant.md) — 'sends only {id, field}' ACs untested in route files; whole-payload mutant + sibling-symlink worktree (T-48-5)
+- [Read-time projection checks](read-time-projection-review-checks.md) — per-path mutants + first-row batched-list mutant survivor; Valkey flush refused, lock leak per vitest run (T-48-4)
+- [IAM policy review checks](iam-policy-review-checks.md) — SST createTaskRole source, SDK .d.ts permission notes, textual-spread survivor, MinIO limits (T-49-2)
+- [Redis DB guard review checks](redis-db-guard-review-checks.md) — ioredis ?db= query bypass, registry-check from descriptor, marker mutant, throwaway valkey (T-49-3)
+- [Local colour-correction seam checks](local-colour-correction-seam-checks.md) — patch-only colour fix: measure seam vs scene outside feather, fix on/off in-process probe (T-49-5)
+- [IAM static test review checks](iam-static-test-review-checks.md) — conditional-spread escape of anchored permissions lines, base-vs-new node eval (T-50-2)
+- [CI sibling checkout checks](ci-sibling-checkout-checks.md) — infra CI checks out only invai-infra; run new CI tests in an infra-only copy; replay gate verdicts on real logs (T-51-2)
+- [Worktree env without .env](worktree-env-without-dotenv.md) — by-name env set for backend vitest in /tmp worktrees (Redis URL with no db, fake auth/key, MinIO S3) (T-51-1)
+- [Worktree env by name](worktree-env-by-name.md) — by-name env for /tmp worktree vitest; DB URLs name dev `invai` (not invai_test), cd -P; scale guard invai_scale_*
+- [Header escape review checks](header-escape-review-checks.md) — quote() safe='/' survivor; imaging worktree with .venv symlink (T-51-4 B)
+- [PII scrubber review checks](pii-scrubber-review-checks.md) — PUA mask-token split, boundary mutants, worktree DB name trap, evals write dev DB, moved-stage + alarm-wrapped quadratic mutants (T-52-1..T-55-1; minimal vitest config, single-shape -t)
+- [Audit free-text review checks](audit-free-text-review-checks.md) — migration regen-from-base diff, python mutant loop, router role probe, worktree pnpm hoist + uv ENOENT (T-52-4)
+- [Legal wording vs code](legal-wording-review-checks.md) — check claims vs pii.ts PATTERNS + gateway scrub points; S-92 hedge (T-52-1 B)
+- [Count-bound loop checks](count-bound-loop-checks.md) — time-growing success bound vs k-token calls hangs not fails; probe pitfalls (T-52-2)
+- [Scratch-DB launcher checks](scratch-db-launcher-review-checks.md) — fixed DB names collide, setpgrp signal probe, URL TypeError leak; T-54-3 pg path-only DB guard, dbsize before flush
+- [Analytics SQL review checks](analytics-sql-review-checks.md) — nested worktree+docs symlink, per-query window-edge mutants, unpinned error-text survivor (T-54-2), guard mutant loop + base AC4 probe (T-57-1)
+- [Scan allowlist entry checks](scan-allowlist-entry-checks.md) — ignores.py check/gitleaks to /tmp, find file count for path regex, no span printed (T-54-5)
+- [Gate clock check review](gate-clock-check-review-checks.md) — mutants in /tmp worktree via sed loop; remove-kill mutant hangs (kill it); start check precedes compose up (T-55-4)
+- [k6 threshold review checks](k6-threshold-review-checks.md) — empty Trend passes its threshold; walk non-success paths; k6 inspect with creds at default path (T-55-3 p2)
+- [Frequency reason mutant](frequency-reason-mutant.md) — majority-first fixtures hide a first-failure mutant in tie-break pickers (T-56-3)
+- [Pinned scratch DB schema mutant](pinned-scratch-db-schema-mutant.md) — one pinned scratch DB per schema state; both TEST_* URLs skip the template (T-56-2, OI-58)
+- [Path guard review checks](path-guard-review-checks.md) — nested /tmp/<wt>/invai-backend layout for workspace-derived guards, link-then-.. probe (T-56-5)
+- [Floor throttle sibling stations](floor-throttle-sibling-station-checks.md) — reload timing change hits every invalidateQueues caller; server re-pick not blocked (T-57-4)
+- [Cached guard + direct check](cached-guard-direct-check.md) — warm cache then non-dropping row change, per-predicate join mutants, old-test-vs-mutant (T-57-2)
+- [k6 env opt-in thresholds](k6-threshold-env-optin.md) — AC threshold only via env var; check run's THRESHOLDS block; model numbers via node probe, same seed (T-57-3)

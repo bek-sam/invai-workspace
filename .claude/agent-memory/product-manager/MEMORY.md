@@ -1,0 +1,13 @@
+- [AI listing photos (SCR-008)](project_listing_photos.md) — wave 26/27 status, and how SCR-008 differs from the still-open SCR-007
+- [Next ideas 2026-10 (T-39-3)](project_next_ideas_2026_10.md) — B-380..B-386, SCR-009/010, no pilot evidence yet
+- [Specs dispatch guard + print checks (T-40-4)](project_specs_dispatch_print_2026_10.md) — B-143/B-380 ready specs, A11 line corrections
+- [Status-format grep](feedback_status_grep.md) — sweep backlog by any P1/P2 mention in the status cell, not `open \(P[12]` (missed `proposed (P2`)
+- [Wave 51 plan review](project_wave51_plan_review.md) — hygiene wave approved with 3 amendments; compliance ref wording, OI-40 guard, email rule
+- [Wave 52 plan review](project_wave52_plan_review.md) — approved w/ 3 amendments; B-97 closed stale (33d15a4); B-34/B-49 need specs before wave 53
+- [Wave 53 plan review](project_wave53_plan_review.md) — approved w/ P1-P5; T-53-5 needs CS + data-analyst reviewers; legal evidence line is privacy.md:63
+- [Specs seed + analytics (T-53-5)](project_specs_seed_analytics_2026_10.md) — B-34 ready, B-49 blocked only on missing overdue_open definition; B-182 dup noted
+- [Wave 54 plan review](project_wave54_plan_review.md) — changes-required P1-P2 (golden-path step 5 in gate; small-profile fixtures); specs marked built-by T-54-2/3
+- [Wave 55 plan review](project_wave55_plan_review.md) — changes-required P1-P3; overdue_open calls (on-hold + partial count, instant compare)
+- [W56 plan review](project_wave56_plan_review.md) — B-482 es copy gap: web stored-error.ts has no ship-from case; scan rate 20/min/station is burst sizing
+- [W57 plan review](project_wave57_plan_review.md) — approve w/ P1-P3; skipped status exists in contract; B-476 due 2026-12-13 -> wave 58
+- [W58 plan review](project_wave58_plan_review.md) — approve w/ P1-P4; "Franqueo" stays (es.ts:2141 uses "Envío cobrado" for buyer-paid); floor.setup.removed text ruled
